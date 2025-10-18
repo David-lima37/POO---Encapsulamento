@@ -1,19 +1,42 @@
 package classes;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Iniciar {
     private Scanner sc = new Scanner(System.in);
 
+    // Listas de carros, motos e cachorros
+    private ArrayList<Moto> listaMotos = new ArrayList<>();
+    private ArrayList<Carro> listaCarros = new ArrayList<>();
+
+    // Construtor que inicializa dados de exemplo
+    public Iniciar() {
+        // Inicializar objetos e adicionar às listas de exemplo
+
+        Moto motoca = new Moto("Motoca 1", "Honda", "CB500", 2011);
+        Moto motoca1 = new Moto("Motoca 2", "Yamaha", "MT09", 2019);
+
+        listaMotos.add(motoca);
+        listaMotos.add(motoca1);
+
+        Carro kart = new Carro("Carro 1", "Bmw", "M3", 2024);
+        listaCarros.add(kart);
+    }
+
+    // Menu de opções
     public void menu() {
         int opcao;
         do {
             System.out.println("\nEscolha uma opção: ");
-            System.out.println("1 - Cachorros");
-            System.out.println("2 - Motos");
-            System.out.println("3 - Carros");
+            System.out.println("1 - Mostrar Cachorros");
+            System.out.println("2 - Mostrar Motos");
+            System.out.println("3 - Mostrar Carros");
+            System.out.println("4 - Adicionar Carro");
+            System.out.println("5 - Adicionar Moto");
             System.out.println("99 - Sair");
             opcao = sc.nextInt();
+            sc.nextLine();  // Consumir a linha após o número da opção
 
             switch (opcao) {
                 case 1:
@@ -25,52 +48,99 @@ public class Iniciar {
                 case 3:
                     mostrarCarros();
                     break;
+                case 4:
+                    adicionarCarro();
+                    break;
+                case 5:
+                    adicionarMoto();
+                    break;
                 case 99:
                     System.out.println("Encerrando...");
                     break;
                 default:
-                    System.out.println("Opção inválida");
+                    System.out.println("Opção inválida.");
             }
-        } while (opcao != 00);
+        } while (opcao != 99);
     }
 
+    // Mostrar os cachorros cadastrados
     private void mostrarCachorros() {
-        Cachorro dog1 = new Cachorro();
-        dog1.setNome("dog1");
-        dog1.setIdade(12);
-        dog1.setRaca("Chow-Chow");
-
-        Cachorro dog2 = new Cachorro();
-        dog2.setNome("Dog 2");
-        dog2.setIdade(7);
-        dog2.setRaca("Rottweiler");
-
-        dog1.mostrarDados();
-        dog2.mostrarDados();
+        if (listaCachorros.isEmpty()) {
+            System.out.println("Nenhum cachorro cadastrado.");
+        } else {
+            for (Cachorro c : listaCachorros) {
+                c.mostrarDados();
+            }
+        }
     }
 
+    // Mostrar as motos cadastradas
     private void mostrarMotos() {
-        Moto motoca = new Moto();
-        motoca.setMarca("Honda");
-        motoca.setModelo("CB500");
-        motoca.setCor("Vermelho e Azul");
-        motoca.setAnoDeLancamento(2011);
-
-        Moto motoca1 = new Moto();
-        motoca1.setMarca("Yamaha");
-        motoca1.setModelo("MT09");
-        motoca1.setCor("Preta e Azul Ciano");
-        motoca1.setAnoDeLancamento(2019);
-
-        motoca.Ronco();
-        motoca.mostrarDados();
-
-        motoca1.Ronco();
-        motoca1.mostrarDados();
+        if (listaMotos.isEmpty()) {
+            System.out.println("Nenhuma moto cadastrada.");
+        } else {
+            for (Moto m : listaMotos) {
+                m.emitirSom();
+                m.exibirDados();
+            }
+        }
     }
 
+    // Mostrar os carros cadastrados
     private void mostrarCarros() {
-        Carro kart = new Carro("Bmw", "M3", 2024);
-        kart.mostrarDados();
+        if (listaCarros.isEmpty()) {
+            System.out.println("Nenhum carro cadastrado.");
+        } else {
+            for (Carro c : listaCarros) {
+                c.emitirSom();
+                c.exibirDados();
+            }
+        }
+    }
+
+    // Adicionar um novo carro
+    private void adicionarCarro() {
+        System.out.println("\nDigite as informações do novo Carro:");
+
+        System.out.print("Nome: ");
+        String nome = sc.nextLine();
+
+        System.out.print("Marca: ");
+        String marca = sc.nextLine();
+
+        System.out.print("Modelo: ");
+        String modelo = sc.nextLine();
+
+        System.out.print("Ano de Lançamento: ");
+        int anoDeLancamento = sc.nextInt();
+        sc.nextLine();  // Consumir a linha após o número
+
+        Carro novoCarro = new Carro(nome, marca, modelo, anoDeLancamento);
+        listaCarros.add(novoCarro);
+
+        System.out.println("Novo Carro Adicionado com Sucesso!");
+    }
+
+    // Adicionar uma nova moto
+    private void adicionarMoto() {
+        System.out.println("\nDigite as informações da nova Moto:");
+
+        System.out.print("Nome: ");
+        String nome = sc.nextLine();
+
+        System.out.print("Marca: ");
+        String marca = sc.nextLine();
+
+        System.out.print("Modelo: ");
+        String modelo = sc.nextLine();
+
+        System.out.print("Ano de Lançamento: ");
+        int anoDeLancamento = sc.nextInt();
+        sc.nextLine();  // Consumir a linha após o número
+
+        Moto novaMoto = new Moto(nome, marca, modelo, anoDeLancamento);
+        listaMotos.add(novaMoto);
+
+        System.out.println("Nova Moto Adicionada com Sucesso!");
     }
 }
